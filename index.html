@@ -178,6 +178,7 @@ h2{font-size:clamp(30px,3.5vw,48px);line-height:1.28;font-weight:800;letter-spac
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .vids .v{aspect-ratio:16/9;background:var(--navy);border:1px solid var(--line);overflow:hidden}
 .vids h3{font-size:20px;font-weight:800;letter-spacing:-.035em;margin-top:16px;word-break:keep-all}
+.vids .ai{font-size:14.5px;color:var(--ink-3);margin-top:2px}
 .vids iframe{display:block;width:100%;height:100%;border:0}
 
 /* history */
@@ -236,6 +237,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
 .qform{background:#fff;border:1px solid var(--line);padding:32px}
 .qform .fld label em{color:var(--red)}
 .qerr{color:var(--red);font-size:14.5px;font-weight:600;min-height:22px;margin-bottom:8px}
+
+/* background music */
+.bgm{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 18px 11px 15px;
+  font-family:var(--kr);font-size:14.5px;font-weight:700;line-height:1.4;cursor:pointer;box-shadow:0 8px 24px rgba(13,20,32,.22);transition:.22s}
+.bgm:hover,.bgm.on{background:var(--blue)}
+.bgm:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bgm svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* lightbox */
 .case figure{cursor:zoom-in}
@@ -323,6 +332,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
   .ct b{font-size:17px}
   .qform{padding:22px 18px}
   .lbox{padding:56px 12px}
+  .bgm{right:14px;bottom:14px;padding:9px 15px 9px 12px;font-size:13.5px}
   .lb-n{top:auto;bottom:6px;transform:none;font-size:48px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
@@ -525,7 +535,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
     </div>
     <div class="vids">
       <div class="rv"><div class="v"><iframe src="https://www.youtube-nocookie.com/embed/pDVfc1G2zko?rel=0" title="Line Sync Starter 판넬 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><h3>Line Sync Starter 판넬</h3></div>
-      <div class="rv"><div class="v"><iframe src="https://www.youtube-nocookie.com/embed/dQMMUjG8i9k?rel=0" title="DC/DC 컨버터 판넬 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><h3>DC/DC 컨버터 판넬</h3></div>
+      <div class="rv"><div class="v"><iframe src="https://www.youtube-nocookie.com/embed/dQMMUjG8i9k?rel=0" title="DC/DC 컨버터 판넬 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><h3>DC/DC 컨버터 판넬</h3><p class="ai">AI로 제작한 영상입니다.</p></div>
     </div>
   </div>
 </section>
@@ -850,6 +860,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
   </div>
 </footer>
 
+<button class="bgm" id="bgm" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <span id="bgm-t">음악 켜기</span>
+</button>
+<audio id="bgm-a" src="audio/yct-theme.m4a" preload="none" loop></audio>
+
 <div class="lbox" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <button class="lb-x" id="lb-x" aria-label="닫기">×</button>
   <button class="lb-n lb-p" id="lb-p" aria-label="이전 사진">‹</button>
@@ -871,6 +887,16 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
   },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3*80)+'ms';io.observe(el);});
   document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // background music: off until the visitor turns it on
+  var ba=document.getElementById('bgm-a'),bb=document.getElementById('bgm'),bt=document.getElementById('bgm-t');
+  function bs(){bb.classList.toggle('on',!ba.paused);bt.textContent=ba.paused?'음악 켜기':'음악 끄기';}
+  bb.onclick=function(){if(ba.paused){var pr=ba.play();if(pr)pr.catch(bs);}else ba.pause();};
+  ba.addEventListener('play',bs);ba.addEventListener('pause',bs);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)ba.pause();});
+  // clicking a YouTube player moves focus into its iframe: stop the music so sounds don't overlap
+  window.addEventListener('blur',function(){setTimeout(function(){
+    var a=document.activeElement;if(a&&a.tagName==='IFRAME')ba.pause();},0);});
 
   // lightbox for work photos
   var lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap');
