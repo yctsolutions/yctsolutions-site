@@ -174,6 +174,11 @@ h2{font-size:clamp(30px,3.5vw,48px);line-height:1.28;font-weight:800;letter-spac
 .more .m b{display:block;font-size:20px;font-weight:800;letter-spacing:-.035em;margin-bottom:6px;word-break:keep-all}
 .more .m span{font-size:16px;color:var(--ink-2);word-break:keep-all}
 
+/* video */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vids .v{aspect-ratio:16/9;background:var(--navy);border:1px solid var(--line);overflow:hidden}
+.vids iframe{display:block;width:100%;height:100%;border:0}
+
 /* history */
 .hist{background:var(--navy);color:#fff}
 .hist .lab{color:rgba(255,255,255,.5)}
@@ -264,6 +269,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
   .case,.case.flip{grid-template-columns:1fr;gap:28px;padding:44px 0}
   .case.flip .shots{order:0}
   .more{grid-template-columns:1fr}
+  .vids{gap:16px}
   .tl{grid-template-columns:1fr 1fr}
   .tl li,.tl li:not(:nth-child(3n+1)){padding:28px 24px 30px 0;border-left:0}
   .tl li:nth-child(2n){padding-left:24px;border-left:1px solid rgba(255,255,255,.1)}
@@ -302,6 +308,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
   .case .shots.mix{grid-template-columns:1fr}
   .case li b{flex-basis:72px}
   .more .m{flex-direction:column;gap:8px;padding:24px}
+  .vids{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr}
   .tl li,.tl li:nth-child(2n),.tl li:not(:nth-child(3n+1)){padding:24px 0;border-left:0}
   .tl .y{font-size:28px}
@@ -328,6 +335,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
     <nav class="menu" id="menu">
       <a href="#solution">사업영역</a>
       <a href="#work">제작 실적</a>
+      <a href="#video">영상</a>
       <a href="#history">연혁</a>
       <a href="#capability">역량</a>
       <a href="#tools">엔지니어링 툴</a>
@@ -504,11 +512,28 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
   </div>
 </section>
 
+<!-- VIDEO -->
+<section id="video">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="lab">03 &nbsp;Video</span>
+      <div>
+        <h2>제품 · 기술 영상</h2>
+        <p>YCT 솔루션스의 제품과 기술을 영상으로 확인해 보세요.</p>
+      </div>
+    </div>
+    <div class="vids">
+      <div class="v rv"><iframe src="https://www.youtube-nocookie.com/embed/pDVfc1G2zko?rel=0" title="YCT 솔루션스 제품·기술 설명 영상 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="v rv"><iframe src="https://www.youtube-nocookie.com/embed/dQMMUjG8i9k?rel=0" title="YCT 솔루션스 제품·기술 설명 영상 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
 <!-- HISTORY -->
 <section id="history" class="hist">
   <div class="wrap">
     <div class="shead rv">
-      <span class="lab">03 &nbsp;History</span>
+      <span class="lab">04 &nbsp;History</span>
       <div>
         <h2>연혁</h2>
         <p>짧은 기간이지만, 매달 실제로 만들고 납품한 기록입니다.</p>
@@ -529,7 +554,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
 <section id="capability">
   <div class="wrap">
     <div class="shead rv">
-      <span class="lab">04 &nbsp;Capability</span>
+      <span class="lab">05 &nbsp;Capability</span>
       <div>
         <h2>설계부터 시운전까지,<br>한 회사 안에서 끝냅니다.</h2>
         <p>외주 없이 자체 엔지니어와 작업장에서 전 과정을 수행합니다. 공정 사이에 책임이 나뉘지 않으니 일정과 품질이 흔들리지 않습니다.</p>
@@ -555,7 +580,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
 <section id="tools" class="tools">
   <div class="wrap">
     <div class="shead rv">
-      <span class="lab">05 &nbsp;Tools</span>
+      <span class="lab">06 &nbsp;Tools</span>
       <div>
         <h2>직접 계산하고,<br>직접 돌려 보세요.</h2>
         <p>드라이브 용량 1차 검토부터 Common DC 전력 흐름, V/f 제어 원리까지. 현장에서 자주 받는 질문을 브라우저에서 바로 확인할 수 있게 만들었습니다.</p>
@@ -764,7 +789,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 0;font-siz
 <section id="company" class="company">
   <div class="wrap">
     <div class="shead rv">
-      <span class="lab">06 &nbsp;Company</span>
+      <span class="lab">07 &nbsp;Company</span>
       <div>
         <h2>회사 정보 · 문의</h2>
         <p>설계부터 시운전까지 함께합니다. 사양이 정해지지 않은 단계에서도 편하게 연락 주세요.</p>
