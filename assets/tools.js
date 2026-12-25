@@ -35,6 +35,7 @@
   function motorA(p,v){return p*1000/(Math.sqrt(3)*v*eff(p)*pf(p));}
   function radio(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';}
   var calcOut='';
+  function keepSpec(){try{sessionStorage.setItem('quoteSpec',calcOut);return true;}catch(e){return false;}}
 
   function calc(){
     var p=parseFloat($('c-kw').value)||0, ia=parseFloat($('c-a').value), v=+radio('c-v'), load=radio('c-load');
@@ -89,6 +90,7 @@
     $('c-ask').addEventListener('click',function(){
       var m=$('q-msg'),tp=$('q-topic');
       if(m){m.value=calcOut+'\n\n';if(tp)tp.value='드라이브 선정';$('quote').scrollIntoView({behavior:'smooth'});setTimeout(function(){m.focus();},600);}
+      else if(keepSpec())location.href='/company/#quote';
       else location.href='mailto:yct@yctsolutions.co.kr?subject='+encodeURIComponent('[견적 문의] 드라이브 선정')+'&body='+encodeURIComponent(calcOut);
     });
   }

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔지니어링 툴 – 드라이브 용량 계산기 · Common DC 시뮬레이터 | 와이씨티솔루션스 (YCT 솔루션스)</title>
+<meta name="description" content="모터 사양으로 드라이브 용량을 추정하는 계산기, Common DC 전력 흐름 시뮬레이터, V/f 튜닝 챌린지를 브라우저에서 바로 써 보세요.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="엔지니어링 툴 – 드라이브 용량 계산기 · Common DC 시뮬레이터 | 와이씨티솔루션스">
+<meta property="og:description" content="모터 사양으로 드라이브 용량을 추정하는 계산기, Common DC 전력 흐름 시뮬레이터, V/f 튜닝 챌린지를 브라우저에서 바로 써 보세요.">
+<meta property="og:url" content="https://www.yctsolutions.co.kr/tools/">
+<meta property="og:image" content="https://www.yctsolutions.co.kr/images/work-adc-console.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="와이씨티솔루션스 YCT Solutions">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.yctsolutions.co.kr/tools/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.yctsolutions.co.kr/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.yctsolutions.co.kr/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "홈",
+   "item": "https://www.yctsolutions.co.kr/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "엔지니어링 툴",
+   "item": "https://www.yctsolutions.co.kr/tools/"
+  }
+ ]
+}
+</script>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tools.css">
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a href="/"><img src="/images/logo-navy.png" alt="YCT Solutions"></a>
+    <nav class="menu" id="menu" aria-label="주 메뉴">
+      <a href="/solution/">사업영역</a>
+      <a href="/work/">제작 실적</a>
+      <a href="/video/">영상</a>
+      <a href="/tools/" aria-current="page">엔지니어링 툴</a>
+      <a href="/company/">회사 정보</a>
+    </nav>
+    <a href="mailto:yct@yctsolutions.co.kr" class="hbtn">견적 문의</a>
+    <button class="burger" id="burger" aria-label="메뉴"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="page">
+<!-- TOOLS -->
+<section id="tools" class="tools">
+  <div class="wrap">
+    <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>/</span>엔지니어링 툴</nav>
+    <div class="shead rv">
+      <span class="lab">Tools</span>
+      <div>
+        <h1>직접 계산하고,<br>직접 돌려 보세요.</h1>
+        <p>드라이브 용량 1차 검토부터 Common DC 전력 흐름, V/f 제어 원리까지. 현장에서 자주 받는 질문을 브라우저에서 바로 확인할 수 있게 만들었습니다.</p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="엔지니어링 툴">
+        <button role="tab" id="t-calc" aria-controls="p-calc" aria-selected="true"><small>TOOL 01</small>드라이브 용량 계산기</button>
+        <button role="tab" id="t-dc" aria-controls="p-dc" aria-selected="false" tabindex="-1"><small>TOOL 02</small>Common DC 시뮬레이터</button>
+        <button role="tab" id="t-vf" aria-controls="p-vf" aria-selected="false" tabindex="-1"><small>TOOL 03</small>V/f 튜닝 챌린지</button>
+      </div>
+
+      <!-- 01 drive sizing -->
+      <div class="pane" id="p-calc" role="tabpanel" aria-labelledby="t-calc">
+        <p class="intro">모터 사양과 설치 환경을 입력하면 필요한 드라이브 정격을 바로 추정합니다. 결과를 그대로 견적 문의에 옮길 수 있습니다.</p>
+        <div class="calc">
+          <form id="calc" onsubmit="return false">
+            <div class="fr">
+              <div class="fld"><label for="c-kw">모터 정격 출력</label>
+                <div class="unit"><input class="inp" id="c-kw" type="number" min="0.25" max="6000" step="any" value="75" inputmode="decimal"><span>kW</span></div></div>
+              <div class="fld"><label for="c-a">모터 정격 전류 <em>(선택)</em></label>
+                <div class="unit"><input class="inp" id="c-a" type="number" min="0" step="any" placeholder="자동 추정" inputmode="decimal"><span>A</span></div></div>
+            </div>
+            <div class="fld"><span class="lb">공급 전압</span>
+              <div class="seg">
+                <label><input type="radio" name="c-v" value="400" checked><span>400 V</span></label>
+                <label><input type="radio" name="c-v" value="480"><span>480 V</span></label>
+                <label><input type="radio" name="c-v" value="690"><span>690 V</span></label>
+              </div></div>
+            <div class="fld"><span class="lb">부하 특성</span>
+              <div class="seg">
+                <label><input type="radio" name="c-load" value="vt" checked><span>가변토크<small>펌프 · 팬</small></span></label>
+                <label><input type="radio" name="c-load" value="ct"><span>정토크<small>컨베이어 · 압출기</small></span></label>
+                <label><input type="radio" name="c-load" value="hd"><span>중부하<small>크레인 · 윈치</small></span></label>
+              </div></div>
+            <div class="fr">
+              <div class="fld"><label for="c-t">주위 온도</label>
+                <div class="unit"><input class="inp" id="c-t" type="number" min="-20" max="60" value="40" inputmode="decimal"><span>°C</span></div></div>
+              <div class="fld"><label for="c-alt">설치 고도</label>
+                <div class="unit"><input class="inp" id="c-alt" type="number" min="0" max="4000" step="100" value="0" inputmode="numeric"><span>m</span></div></div>
+            </div>
+            <div class="fr">
+              <div class="fld"><label for="c-cable">모터 케이블 길이</label>
+                <div class="unit"><input class="inp" id="c-cable" type="number" min="0" max="1000" value="50" inputmode="numeric"><span>m</span></div></div>
+              <div class="fld"><label for="c-enc">설치 방식</label>
+                <select id="c-enc">
+                  <option value="panel">판넬 내장 (IP20/21)</option>
+                  <option value="wall">단독 벽부착 (IP54/55)</option>
+                  <option value="marine">선박 · 해양 환경</option>
+                </select></div>
+            </div>
+          </form>
+          <div class="res" aria-live="polite">
+            <span class="lab">권장 드라이브 정격</span>
+            <div class="big" id="r-kw">–<small>kW 급</small></div>
+            <p class="sub" id="r-sub"></p>
+            <dl>
+              <dt>모터 전류</dt><dd id="r-im"></dd>
+              <dt>요구 연속 전류</dt><dd id="r-req"></dd>
+              <dt>과부하 기준</dt><dd id="r-ol"></dd>
+              <dt>디레이팅</dt><dd id="r-der"></dd>
+            </dl>
+            <ul class="notes" id="r-notes"></ul>
+            <div class="acts2">
+              <button type="button" class="btn btn-d btn-s" id="c-ask">이 조건으로 견적 문의</button>
+              <button type="button" class="btn btn-o btn-s" id="c-copy">사양 복사</button>
+            </div>
+            <p class="disc">표준 4극 유도전동기 기준의 1차 추정치입니다. 최종 선정은 부하 프로파일과 듀티 사이클, 제조사 데이터시트로 확정합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 common dc -->
+      <div class="pane dc" id="p-dc" role="tabpanel" aria-labelledby="t-dc" hidden>
+        <p class="intro">여러 드라이브가 하나의 DC 버스를 공유하면, 한 모터의 회생 에너지를 다른 모터가 바로 씁니다. 부하를 바꿔 가며 전력이 어디로 흐르는지 확인해 보세요. 파란색은 공급, 빨간색은 회생·충전 방향입니다.</p>
+        <div class="dc-fig">
+          <svg id="dc-svg" viewBox="0 0 880 420" role="img" aria-label="Common DC 버스 전력 흐름도">
+            <g class="wire">
+              <path d="M150 90H220"/><path d="M270 120V210"/><path d="M150 330H220"/><path d="M270 300V210"/>
+              <path d="M610 210V120"/><path d="M660 90H760"/><path d="M610 210V300"/><path d="M660 330H760"/><path d="M510 210V262"/>
+            </g>
+            <path class="bus" d="M240 210H640"/>
+            <g class="flows">
+              <path id="f-grid" d="M150 90H220"/><path id="f-afe" d="M270 120V210"/>
+              <path id="f-bat" d="M150 330H220"/><path id="f-dcdc" d="M270 300V210"/>
+              <path id="f-busL" d="M270 210H510"/><path id="f-busR" d="M510 210H610"/><path id="f-br" d="M510 210V262"/>
+              <path id="f-inu1" d="M610 210V120"/><path id="f-m1" d="M660 90H760"/>
+              <path id="f-inu2" d="M610 210V300"/><path id="f-m2" d="M660 330H760"/>
+            </g>
+            <text class="bl" x="370" y="240">COMMON DC BUS</text>
+            <g class="node" transform="translate(40 60)"><rect width="110" height="60"/><text x="55" y="27">GRID</text><text class="s" x="55" y="45">계통 · 발전기</text></g>
+            <g class="node" id="n-afe" transform="translate(220 60)"><rect width="100" height="60"/><text x="50" y="27">AFE</text><text class="s" x="50" y="45">Active Front End</text></g>
+            <g class="node" transform="translate(40 300)"><rect width="110" height="60"/><text x="55" y="24">BATTERY</text>
+              <rect class="soc-bg" x="10" y="34" width="90" height="6" style="stroke:none"/><rect class="soc-fg" id="dc-socbar" x="10" y="34" width="63" height="6" style="stroke:none"/>
+              <text class="s" id="dc-soc" x="55" y="54">SOC 70%</text></g>
+            <g class="node" transform="translate(220 300)"><rect width="100" height="60"/><text x="50" y="27">DC/DC</text><text class="s" x="50" y="45">충방전 컨버터</text></g>
+            <g class="node" transform="translate(560 60)"><rect width="100" height="60"/><text x="50" y="27">INU 1</text><text class="s" x="50" y="45">추진 인버터</text></g>
+            <g class="node" transform="translate(560 300)"><rect width="100" height="60"/><text x="50" y="27">INU 2</text><text class="s" x="50" y="45">크레인 인버터</text></g>
+            <g class="node" id="n-br" transform="translate(470 262)"><rect width="80" height="34"/><text class="s" x="40" y="22" style="fill:var(--ink)">제동저항</text></g>
+            <g class="mot"><circle cx="800" cy="90" r="34"/><g class="rot" id="m1-rot"><line x1="800" y1="64" x2="800" y2="116"/><line x1="774" y1="90" x2="826" y2="90"/></g>
+              <text x="800" y="146">M1</text><text class="s" x="800" y="162">추진 모터 800 kW</text></g>
+            <g class="mot"><circle cx="800" cy="330" r="34"/><g class="rot" id="m2-rot"><line x1="800" y1="304" x2="800" y2="356"/><line x1="774" y1="330" x2="826" y2="330"/></g>
+              <text x="800" y="386">M2</text><text class="s" x="800" y="402">크레인 모터 400 kW</text></g>
+            <text class="v" id="v-grid" x="185" y="78">0 kW</text>
+            <text class="v" id="v-bat" x="185" y="318">0 kW</text>
+            <text class="v" id="v-m1" x="710" y="78">0 kW</text>
+            <text class="v" id="v-m2" x="710" y="318">0 kW</text>
+            <text class="s" id="v-br" x="510" y="314">대기</text>
+          </svg>
+        </div>
+        <div class="dc-ctl">
+          <div>
+            <div class="presets" aria-label="운전 시나리오">
+              <button type="button" data-p="60,0">순항</button>
+              <button type="button" data-p="30,-80">크레인 하강</button>
+              <button type="button" data-p="100,70">피크 부하</button>
+              <button type="button" data-p="-30,-60">급감속 회생</button>
+              <button type="button" data-p="0,0,25">정박 · 충전</button>
+            </div>
+            <div class="sl"><div class="top"><label for="d-m1">M1 추진 모터</label><output id="o-m1"></output></div>
+              <input type="range" id="d-m1" min="-30" max="100" value="60"><div class="scale"><span>−30% 회생</span><span>100%</span></div></div>
+            <div class="sl"><div class="top"><label for="d-m2">M2 크레인 · 윈치</label><output id="o-m2"></output></div>
+              <input type="range" id="d-m2" min="-100" max="100" value="0"><div class="scale"><span>−100% 하강</span><span>0</span><span>+100% 권상</span></div></div>
+            <div class="sl"><div class="top"><label for="d-lim">계통 공급 한도 (AFE · 발전기)</label><output id="o-lim"></output></div>
+              <input type="range" id="d-lim" min="200" max="1000" step="50" value="600"><div class="scale"><span>200 kW</span><span>1,000 kW</span></div></div>
+            <label class="chk"><input type="checkbox" id="d-bat" checked> 배터리(ESS) 사용 · 300 kWh / 400 kW</label>
+            <label class="chk"><input type="checkbox" id="d-regen" checked> AFE 계통 회생 허용</label>
+          </div>
+          <div>
+            <div class="kpis">
+              <div class="kpi"><small>계통 전력</small><b id="k-grid">0</b></div>
+              <div class="kpi"><small>배터리 (+방전 / −충전)</small><b id="k-bat">0</b></div>
+              <div class="kpi"><small>배터리 SOC</small><b id="k-soc">70</b></div>
+              <div class="kpi"><small>DC 버스 직접 재사용</small><b id="k-reuse">0</b></div>
+              <div class="kpi"><small>제동저항 손실</small><b id="k-br">0</b></div>
+              <div class="kpi"><small>시간 배속</small><b>60<small>×</small></b></div>
+            </div>
+            <div class="msg" id="d-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 v/f game -->
+      <div class="pane vf" id="p-vf" role="tabpanel" aria-labelledby="t-vf" hidden>
+        <p class="intro">인버터가 모터 속도를 바꾸는 가장 기본 원리는 주파수(f)와 전압(V)을 함께 조절하는 V/f 제어입니다. 400 V · 50 Hz · 4극 모터를 직접 조종해 다섯 라운드의 목표 속도를 맞춰 보세요. 과전류가 나면 드라이브가 트립됩니다.</p>
+        <div class="vf-top">
+          <div><span class="lab">Round</span><b id="vf-round">– / 5</b></div>
+          <div><span class="lab">Target</span><b id="vf-target">– <small>rpm</small></b></div>
+          <div><span class="lab">Load</span><b id="vf-load">– <small>%</small></b></div>
+          <div><span class="lab">Time</span><b id="vf-time">0.0 <small>s</small></b></div>
+          <div><span class="lab">Score · Best <span id="vf-best">0</span></span><b id="vf-score">0</b></div>
+        </div>
+        <div class="vf-main">
+          <div>
+            <div class="vf-motor">
+              <svg viewBox="0 0 150 150" aria-hidden="true">
+                <circle cx="75" cy="75" r="70" fill="var(--bg-2)" stroke="var(--ink)" stroke-width="2"/>
+                <circle cx="75" cy="75" r="50" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+                <g class="rot" id="vf-rot"><line x1="75" y1="30" x2="75" y2="52"/><line x1="75" y1="98" x2="75" y2="120"/><line x1="30" y1="75" x2="52" y2="75"/><line x1="98" y1="75" x2="120" y2="75"/></g>
+                <text x="75" y="76" text-anchor="middle" style="font-family:var(--en);font-size:20px;font-weight:600;fill:var(--ink)" id="vf-rpm">0</text>
+                <text x="75" y="93" text-anchor="middle" style="font-family:var(--en);font-size:10px;letter-spacing:.15em;fill:var(--ink-3)">RPM</text>
+              </svg>
+              <div class="hint"><b id="vf-h">준비</b><span id="vf-d">[게임 시작]을 누르면 첫 라운드가 시작됩니다.</span></div>
+            </div>
+            <div class="meter" id="m-n"><div class="top">회전 속도<span id="t-n">0 rpm</span></div><div class="trk"><i class="band" id="vf-band" style="left:0;width:0"></i><i class="fill"></i></div></div>
+            <div class="meter" id="m-i"><div class="top">모터 전류<span id="t-i">0.00 pu</span></div><div class="trk"><i class="fill"></i><i class="lim" style="left:60%;background:var(--ink-3)"></i><i class="lim" style="left:75%"></i></div></div>
+            <div class="meter" id="m-p"><div class="top">자속 Φ (V/f 비율)<span id="t-p">0.00 pu</span></div><div class="trk"><i class="band" style="left:56.25%;width:12.5%"></i><i class="fill"></i></div></div>
+            <p class="disc">전류: 회색선 1.2 pu 운전 한계 · 빨간선 1.5 pu 트립 · 자속 파란 영역이 정격(0.9–1.1)</p>
+          </div>
+          <div>
+            <div class="vfplot">
+              <svg viewBox="0 0 320 200" aria-label="V/f 곡선">
+                <line class="gr" x1="36" y1="143" x2="310" y2="143"/><line class="gr" x1="36" y1="106" x2="310" y2="106"/><line class="gr" x1="36" y1="69" x2="310" y2="69"/><line class="gr" x1="36" y1="32" x2="310" y2="32"/>
+                <line class="gr" x1="121.6" y1="14" x2="121.6" y2="180"/><line class="gr" x1="207.3" y1="14" x2="207.3" y2="180"/>
+                <line class="ax" x1="36" y1="180" x2="310" y2="180"/><line class="ax" x1="36" y1="14" x2="36" y2="180"/>
+                <polyline class="ref" points="36,176.3 207.3,32.4 310,32.4"/>
+                <text x="32" y="147" text-anchor="end">100</text><text x="32" y="110" text-anchor="end">200</text><text x="32" y="73" text-anchor="end">300</text><text x="32" y="36" text-anchor="end">400</text>
+                <text x="121.6" y="194" text-anchor="middle">25</text><text x="207.3" y="194" text-anchor="middle">50 Hz</text><text x="300" y="194" text-anchor="end">80</text>
+                <text x="12" y="12">V</text>
+                <circle class="pt" id="vf-pt" cx="36" cy="180" r="6"/>
+              </svg>
+            </div>
+            <div class="sl"><div class="top"><label for="vf-f">출력 주파수 f</label><output id="o-f">0.0 Hz</output></div>
+              <div class="fine"><button type="button" data-for="vf-f" data-d="-0.1" aria-label="주파수 감소">−</button>
+                <input type="range" id="vf-f" min="0" max="80" step="0.1" value="0">
+                <button type="button" data-for="vf-f" data-d="0.1" aria-label="주파수 증가">+</button></div></div>
+            <div class="sl"><div class="top"><label for="vf-v">출력 전압 V</label><output id="o-v">0 V</output></div>
+              <div class="fine"><button type="button" data-for="vf-v" data-d="-1" aria-label="전압 감소">−</button>
+                <input type="range" id="vf-v" min="0" max="400" step="1" value="0">
+                <button type="button" data-for="vf-v" data-d="1" aria-label="전압 증가">+</button></div></div>
+            <div class="vf-status"><div class="msg" id="vf-msg" aria-live="polite">슬라이더를 선택한 뒤 방향키로 미세 조정할 수 있습니다.</div><div class="vf-hold"><i id="vf-hold"></i></div></div>
+            <div class="vf-btns">
+              <button type="button" class="btn btn-d btn-s" id="vf-start">게임 시작</button>
+              <button type="button" class="btn btn-d btn-s" id="vf-reset" hidden>재기동</button>
+              <button type="button" class="btn btn-o btn-s" id="vf-auto" hidden>힌트: V/f 선에 전압 맞추기 (−50점)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <b>사양이 정해지지 않았어도 괜찮습니다.<br>편하게 문의해 주세요.</b>
+    <a href="/company/#quote" class="btn">견적 · 기술 문의</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <a href="/"><img src="/images/logo-white.png" alt="YCT Solutions"></a>
+    <nav class="fnav" aria-label="하단 메뉴"><a href="/solution/">사업영역</a><a href="/work/">제작 실적</a><a href="/video/">영상</a><a href="/tools/">엔지니어링 툴</a><a href="/company/">회사 정보</a></nav>
+    <div class="r">© <span id="yr">2026</span> YCT Solutions Co., Ltd. All rights reserved.</div>
+  </div>
+</footer>
+
+<button class="bgm" id="bgm" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <span id="bgm-t">음악 켜기</span>
+</button>
+<audio id="bgm-a" src="/audio/yct-theme.m4a" preload="none" loop></audio>
+
+<script src="/assets/tools.js" defer></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
