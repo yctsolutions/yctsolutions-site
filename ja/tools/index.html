@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技術ツール – ドライブ容量計算 · Common DCシミュレータ | YCT Solutions</title>
+<meta name="description" content="モータ仕様からドライブ容量を推定する計算ツール、Common DCの電力フローシミュレータ、V/fチューニングチャレンジをブラウザですぐにお使いいただけます。">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="技術ツール – ドライブ容量計算 · Common DCシミュレータ | YCT Solutions">
+<meta property="og:description" content="モータ仕様からドライブ容量を推定する計算ツール、Common DCの電力フローシミュレータ、V/fチューニングチャレンジをブラウザですぐにお使いいただけます。">
+<meta property="og:url" content="https://www.yctsolutions.co.kr/ja/tools/">
+<meta property="og:image" content="https://www.yctsolutions.co.kr/images/work-adc-console.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="YCT Solutions">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.yctsolutions.co.kr/ja/tools/">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ko" href="https://www.yctsolutions.co.kr/tools/">
+<link rel="alternate" hreflang="en" href="https://www.yctsolutions.co.kr/en/tools/">
+<link rel="alternate" hreflang="ja" href="https://www.yctsolutions.co.kr/ja/tools/">
+<link rel="alternate" hreflang="x-default" href="https://www.yctsolutions.co.kr/en/tools/">
+<!-- /hreflang -->
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.yctsolutions.co.kr/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.yctsolutions.co.kr/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ホーム",
+   "item": "https://www.yctsolutions.co.kr/ja/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "技術ツール",
+   "item": "https://www.yctsolutions.co.kr/ja/tools/"
+  }
+ ]
+}
+</script>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tools.css">
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a href="/ja/"><img src="/images/logo-navy.png" alt="YCT Solutions"></a>
+    <nav class="menu" id="menu" aria-label="メインメニュー">
+      <a href="/ja/solution/">事業領域</a>
+      <a href="/ja/work/">製作実績</a>
+      <a href="/ja/video/">動画</a>
+      <a href="/ja/tools/" aria-current="page">技術ツール</a>
+      <a href="/ja/company/">会社情報</a>
+    </nav><!-- lang --><div class="lang" role="group" aria-label="言語選択"><a href="/tools/" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/en/tools/" hreflang="en" lang="en" title="English">EN</a><a href="/ja/tools/" hreflang="ja" lang="ja" title="日本語" aria-current="true">JA</a></div><!-- /lang -->
+    <a href="mailto:yct@yctsolutions.co.kr" class="hbtn">お見積り</a>
+    <button class="burger" id="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="page">
+<!-- TOOLS -->
+<section id="tools" class="tools">
+  <div class="wrap">
+    <nav class="crumb" aria-label="現在位置"><a href="/ja/">ホーム</a><span>/</span>技術ツール</nav>
+    <div class="shead rv">
+      <span class="lab">Tools</span>
+      <div>
+        <h1>計算して、<br>動かしてみてください。</h1>
+        <p>ドライブ容量の一次検討から、Common DCの電力の流れ、V/f制御の原理まで。現場でよくいただくご質問を、ブラウザですぐに確認できるようにしました。</p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="技術ツール">
+        <button role="tab" id="t-calc" aria-controls="p-calc" aria-selected="true"><small>TOOL 01</small>ドライブ容量計算</button>
+        <button role="tab" id="t-dc" aria-controls="p-dc" aria-selected="false" tabindex="-1"><small>TOOL 02</small>Common DC シミュレータ</button>
+        <button role="tab" id="t-vf" aria-controls="p-vf" aria-selected="false" tabindex="-1"><small>TOOL 03</small>V/f チューニングチャレンジ</button>
+      </div>
+
+      <!-- 01 drive sizing -->
+      <div class="pane" id="p-calc" role="tabpanel" aria-labelledby="t-calc">
+        <p class="intro">モータ仕様と設置環境を入力すると、必要なドライブ定格をすぐに推定します。結果はそのままお見積り依頼に引き継げます。</p>
+        <div class="calc">
+          <form id="calc" onsubmit="return false">
+            <div class="fr">
+              <div class="fld"><label for="c-kw">モータ定格出力</label>
+                <div class="unit"><input class="inp" id="c-kw" type="number" min="0.25" max="6000" step="any" value="75" inputmode="decimal"><span>kW</span></div></div>
+              <div class="fld"><label for="c-a">モータ定格電流 <em>(任意)</em></label>
+                <div class="unit"><input class="inp" id="c-a" type="number" min="0" step="any" placeholder="自動推定" inputmode="decimal"><span>A</span></div></div>
+            </div>
+            <div class="fld"><span class="lb">供給電圧</span>
+              <div class="seg">
+                <label><input type="radio" name="c-v" value="400" checked><span>400 V</span></label>
+                <label><input type="radio" name="c-v" value="480"><span>480 V</span></label>
+                <label><input type="radio" name="c-v" value="690"><span>690 V</span></label>
+              </div></div>
+            <div class="fld"><span class="lb">負荷特性</span>
+              <div class="seg">
+                <label><input type="radio" name="c-load" value="vt" checked><span>可変トルク<small>ポンプ・ファン</small></span></label>
+                <label><input type="radio" name="c-load" value="ct"><span>定トルク<small>コンベヤ・押出機</small></span></label>
+                <label><input type="radio" name="c-load" value="hd"><span>重負荷<small>クレーン・ウインチ</small></span></label>
+              </div></div>
+            <div class="fr">
+              <div class="fld"><label for="c-t">周囲温度</label>
+                <div class="unit"><input class="inp" id="c-t" type="number" min="-20" max="60" value="40" inputmode="decimal"><span>°C</span></div></div>
+              <div class="fld"><label for="c-alt">設置標高</label>
+                <div class="unit"><input class="inp" id="c-alt" type="number" min="0" max="4000" step="100" value="0" inputmode="numeric"><span>m</span></div></div>
+            </div>
+            <div class="fr">
+              <div class="fld"><label for="c-cable">モータケーブル長</label>
+                <div class="unit"><input class="inp" id="c-cable" type="number" min="0" max="1000" value="50" inputmode="numeric"><span>m</span></div></div>
+              <div class="fld"><label for="c-enc">設置方式</label>
+                <select id="c-enc">
+                  <option value="panel">盤内設置(IP20/21)</option>
+                  <option value="wall">単独壁掛け(IP54/55)</option>
+                  <option value="marine">船舶・海洋環境</option>
+                </select></div>
+            </div>
+          </form>
+          <div class="res" aria-live="polite">
+            <span class="lab">推奨ドライブ定格</span>
+            <div class="big" id="r-kw">–<small>kW級</small></div>
+            <p class="sub" id="r-sub"></p>
+            <dl>
+              <dt>モータ電流</dt><dd id="r-im"></dd>
+              <dt>必要連続電流</dt><dd id="r-req"></dd>
+              <dt>過負荷条件</dt><dd id="r-ol"></dd>
+              <dt>ディレーティング</dt><dd id="r-der"></dd>
+            </dl>
+            <ul class="notes" id="r-notes"></ul>
+            <div class="acts2">
+              <button type="button" class="btn btn-d btn-s" id="c-ask">この条件で見積依頼</button>
+              <button type="button" class="btn btn-o btn-s" id="c-copy">仕様をコピー</button>
+            </div>
+            <p class="disc">標準4極誘導電動機を前提とした一次推定値です。最終選定は、負荷プロファイル、デューティサイクル、メーカーのデータシートで確定します。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 common dc -->
+      <div class="pane dc" id="p-dc" role="tabpanel" aria-labelledby="t-dc" hidden>
+        <p class="intro">複数のドライブがひとつのDCバスを共有すると、あるモータの回生エネルギーを別のモータがそのまま使えます。負荷を変えながら、電力がどこへ流れるかを確認してください。青は供給、赤は回生・充電の方向です。</p>
+        <div class="dc-fig">
+          <svg id="dc-svg" viewBox="0 0 880 420" role="img" aria-label="Common DCバス 電力フロー図">
+            <g class="wire">
+              <path d="M150 90H220"/><path d="M270 120V210"/><path d="M150 330H220"/><path d="M270 300V210"/>
+              <path d="M610 210V120"/><path d="M660 90H760"/><path d="M610 210V300"/><path d="M660 330H760"/><path d="M510 210V262"/>
+            </g>
+            <path class="bus" d="M240 210H640"/>
+            <g class="flows">
+              <path id="f-grid" d="M150 90H220"/><path id="f-afe" d="M270 120V210"/>
+              <path id="f-bat" d="M150 330H220"/><path id="f-dcdc" d="M270 300V210"/>
+              <path id="f-busL" d="M270 210H510"/><path id="f-busR" d="M510 210H610"/><path id="f-br" d="M510 210V262"/>
+              <path id="f-inu1" d="M610 210V120"/><path id="f-m1" d="M660 90H760"/>
+              <path id="f-inu2" d="M610 210V300"/><path id="f-m2" d="M660 330H760"/>
+            </g>
+            <text class="bl" x="370" y="240">COMMON DC BUS</text>
+            <g class="node" transform="translate(40 60)"><rect width="110" height="60"/><text x="55" y="27">GRID</text><text class="s" x="55" y="45">系統・発電機</text></g>
+            <g class="node" id="n-afe" transform="translate(220 60)"><rect width="100" height="60"/><text x="50" y="27">AFE</text><text class="s" x="50" y="45">Active Front End</text></g>
+            <g class="node" transform="translate(40 300)"><rect width="110" height="60"/><text x="55" y="24">BATTERY</text>
+              <rect class="soc-bg" x="10" y="34" width="90" height="6" style="stroke:none"/><rect class="soc-fg" id="dc-socbar" x="10" y="34" width="63" height="6" style="stroke:none"/>
+              <text class="s" id="dc-soc" x="55" y="54">SOC 70%</text></g>
+            <g class="node" transform="translate(220 300)"><rect width="100" height="60"/><text x="50" y="27">DC/DC</text><text class="s" x="50" y="45">充放電コンバータ</text></g>
+            <g class="node" transform="translate(560 60)"><rect width="100" height="60"/><text x="50" y="27">INU 1</text><text class="s" x="50" y="45">推進インバータ</text></g>
+            <g class="node" transform="translate(560 300)"><rect width="100" height="60"/><text x="50" y="27">INU 2</text><text class="s" x="50" y="45">クレーン用</text></g>
+            <g class="node" id="n-br" transform="translate(470 262)"><rect width="80" height="34"/><text class="s" x="40" y="22" style="fill:var(--ink)">制動抵抗</text></g>
+            <g class="mot"><circle cx="800" cy="90" r="34"/><g class="rot" id="m1-rot"><line x1="800" y1="64" x2="800" y2="116"/><line x1="774" y1="90" x2="826" y2="90"/></g>
+              <text x="800" y="146">M1</text><text class="s" x="800" y="162">推進モータ 800 kW</text></g>
+            <g class="mot"><circle cx="800" cy="330" r="34"/><g class="rot" id="m2-rot"><line x1="800" y1="304" x2="800" y2="356"/><line x1="774" y1="330" x2="826" y2="330"/></g>
+              <text x="800" y="386">M2</text><text class="s" x="800" y="402">クレーン 400 kW</text></g>
+            <text class="v" id="v-grid" x="185" y="78">0 kW</text>
+            <text class="v" id="v-bat" x="185" y="318">0 kW</text>
+            <text class="v" id="v-m1" x="710" y="78">0 kW</text>
+            <text class="v" id="v-m2" x="710" y="318">0 kW</text>
+            <text class="s" id="v-br" x="510" y="314">待機</text>
+          </svg>
+        </div>
+        <div class="dc-ctl">
+          <div>
+            <div class="presets" aria-label="運転シナリオ">
+              <button type="button" data-p="60,0">巡航</button>
+              <button type="button" data-p="30,-80">クレーン巻下げ</button>
+              <button type="button" data-p="100,70">ピーク負荷</button>
+              <button type="button" data-p="-30,-60">急減速回生</button>
+              <button type="button" data-p="0,0,25">停泊・充電</button>
+            </div>
+            <div class="sl"><div class="top"><label for="d-m1">M1 推進モータ</label><output id="o-m1"></output></div>
+              <input type="range" id="d-m1" min="-30" max="100" value="60"><div class="scale"><span>−30% 回生</span><span>100%</span></div></div>
+            <div class="sl"><div class="top"><label for="d-m2">M2 クレーン・ウインチ</label><output id="o-m2"></output></div>
+              <input type="range" id="d-m2" min="-100" max="100" value="0"><div class="scale"><span>−100% 巻下げ</span><span>0</span><span>+100% 巻上げ</span></div></div>
+            <div class="sl"><div class="top"><label for="d-lim">系統供給上限(AFE・発電機)</label><output id="o-lim"></output></div>
+              <input type="range" id="d-lim" min="200" max="1000" step="50" value="600"><div class="scale"><span>200 kW</span><span>1,000 kW</span></div></div>
+            <label class="chk"><input type="checkbox" id="d-bat" checked> 蓄電池(ESS)を使用 · 300 kWh / 400 kW</label>
+            <label class="chk"><input type="checkbox" id="d-regen" checked> AFEによる系統回生を許可</label>
+          </div>
+          <div>
+            <div class="kpis">
+              <div class="kpi"><small>系統電力</small><b id="k-grid">0</b></div>
+              <div class="kpi"><small>蓄電池(+放電/−充電)</small><b id="k-bat">0</b></div>
+              <div class="kpi"><small>蓄電池 SOC</small><b id="k-soc">70</b></div>
+              <div class="kpi"><small>DCバスで直接再利用</small><b id="k-reuse">0</b></div>
+              <div class="kpi"><small>制動抵抗の損失</small><b id="k-br">0</b></div>
+              <div class="kpi"><small>時間倍率</small><b>60<small>×</small></b></div>
+            </div>
+            <div class="msg" id="d-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 v/f game -->
+      <div class="pane vf" id="p-vf" role="tabpanel" aria-labelledby="t-vf" hidden>
+        <p class="intro">インバータがモータの速度を変える最も基本的な原理は、周波数(f)と電圧(V)を同時に調整するV/f制御です。400 V・50 Hz・4極モータを操作して、5ラウンドの目標速度に合わせてください。過電流になるとドライブがトリップします。</p>
+        <div class="vf-top">
+          <div><span class="lab">Round</span><b id="vf-round">– / 5</b></div>
+          <div><span class="lab">Target</span><b id="vf-target">– <small>rpm</small></b></div>
+          <div><span class="lab">Load</span><b id="vf-load">– <small>%</small></b></div>
+          <div><span class="lab">Time</span><b id="vf-time">0.0 <small>s</small></b></div>
+          <div><span class="lab">Score · Best <span id="vf-best">0</span></span><b id="vf-score">0</b></div>
+        </div>
+        <div class="vf-main">
+          <div>
+            <div class="vf-motor">
+              <svg viewBox="0 0 150 150" aria-hidden="true">
+                <circle cx="75" cy="75" r="70" fill="var(--bg-2)" stroke="var(--ink)" stroke-width="2"/>
+                <circle cx="75" cy="75" r="50" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+                <g class="rot" id="vf-rot"><line x1="75" y1="30" x2="75" y2="52"/><line x1="75" y1="98" x2="75" y2="120"/><line x1="30" y1="75" x2="52" y2="75"/><line x1="98" y1="75" x2="120" y2="75"/></g>
+                <text x="75" y="76" text-anchor="middle" style="font-family:var(--en);font-size:20px;font-weight:600;fill:var(--ink)" id="vf-rpm">0</text>
+                <text x="75" y="93" text-anchor="middle" style="font-family:var(--en);font-size:10px;letter-spacing:.15em;fill:var(--ink-3)">RPM</text>
+              </svg>
+              <div class="hint"><b id="vf-h">準備</b><span id="vf-d">[ゲーム開始]を押すと最初のラウンドが始まります。</span></div>
+            </div>
+            <div class="meter" id="m-n"><div class="top">回転速度<span id="t-n">0 rpm</span></div><div class="trk"><i class="band" id="vf-band" style="left:0;width:0"></i><i class="fill"></i></div></div>
+            <div class="meter" id="m-i"><div class="top">モータ電流<span id="t-i">0.00 pu</span></div><div class="trk"><i class="fill"></i><i class="lim" style="left:60%;background:var(--ink-3)"></i><i class="lim" style="left:75%"></i></div></div>
+            <div class="meter" id="m-p"><div class="top">磁束 Φ(V/f比)<span id="t-p">0.00 pu</span></div><div class="trk"><i class="band" style="left:56.25%;width:12.5%"></i><i class="fill"></i></div></div>
+            <p class="disc">電流:灰色の線は1.2 pu 運転限界、赤い線は1.5 pu トリップ。磁束:青い範囲が定格(0.9–1.1)。</p>
+          </div>
+          <div>
+            <div class="vfplot">
+              <svg viewBox="0 0 320 200" aria-label="V/f曲線">
+                <line class="gr" x1="36" y1="143" x2="310" y2="143"/><line class="gr" x1="36" y1="106" x2="310" y2="106"/><line class="gr" x1="36" y1="69" x2="310" y2="69"/><line class="gr" x1="36" y1="32" x2="310" y2="32"/>
+                <line class="gr" x1="121.6" y1="14" x2="121.6" y2="180"/><line class="gr" x1="207.3" y1="14" x2="207.3" y2="180"/>
+                <line class="ax" x1="36" y1="180" x2="310" y2="180"/><line class="ax" x1="36" y1="14" x2="36" y2="180"/>
+                <polyline class="ref" points="36,176.3 207.3,32.4 310,32.4"/>
+                <text x="32" y="147" text-anchor="end">100</text><text x="32" y="110" text-anchor="end">200</text><text x="32" y="73" text-anchor="end">300</text><text x="32" y="36" text-anchor="end">400</text>
+                <text x="121.6" y="194" text-anchor="middle">25</text><text x="207.3" y="194" text-anchor="middle">50 Hz</text><text x="300" y="194" text-anchor="end">80</text>
+                <text x="12" y="12">V</text>
+                <circle class="pt" id="vf-pt" cx="36" cy="180" r="6"/>
+              </svg>
+            </div>
+            <div class="sl"><div class="top"><label for="vf-f">出力周波数 f</label><output id="o-f">0.0 Hz</output></div>
+              <div class="fine"><button type="button" data-for="vf-f" data-d="-0.1" aria-label="周波数を下げる">−</button>
+                <input type="range" id="vf-f" min="0" max="80" step="0.1" value="0">
+                <button type="button" data-for="vf-f" data-d="0.1" aria-label="周波数を上げる">+</button></div></div>
+            <div class="sl"><div class="top"><label for="vf-v">出力電圧 V</label><output id="o-v">0 V</output></div>
+              <div class="fine"><button type="button" data-for="vf-v" data-d="-1" aria-label="電圧を下げる">−</button>
+                <input type="range" id="vf-v" min="0" max="400" step="1" value="0">
+                <button type="button" data-for="vf-v" data-d="1" aria-label="電圧を上げる">+</button></div></div>
+            <div class="vf-status"><div class="msg" id="vf-msg" aria-live="polite">スライダーを選択すると、方向キーで微調整できます。</div><div class="vf-hold"><i id="vf-hold"></i></div></div>
+            <div class="vf-btns">
+              <button type="button" class="btn btn-d btn-s" id="vf-start">ゲーム開始</button>
+              <button type="button" class="btn btn-d btn-s" id="vf-reset" hidden>再始動</button>
+              <button type="button" class="btn btn-o btn-s" id="vf-auto" hidden>ヒント:電圧をV/f線に合わせる(−50点)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <b>仕様が決まっていなくても構いません。<br>お気軽にお問い合わせください。</b>
+    <a href="/ja/company/#quote" class="btn">お見積り・技術相談</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <a href="/ja/"><img src="/images/logo-white.png" alt="YCT Solutions"></a>
+    <nav class="fnav" aria-label="フッターメニュー"><a href="/ja/solution/">事業領域</a><a href="/ja/work/">製作実績</a><a href="/ja/video/">動画</a><a href="/ja/tools/">技術ツール</a><a href="/ja/company/">会社情報</a></nav>
+    <div class="r">© <span id="yr">2026</span> YCT Solutions Co., Ltd. All rights reserved.</div>
+  </div>
+</footer>
+
+<button class="bgm" id="bgm" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <span id="bgm-t">音楽を再生</span>
+</button>
+<audio id="bgm-a" src="/audio/yct-theme.m4a" preload="none" loop></audio>
+
+<script src="/assets/tools.ja.js" defer></script>
+<script src="/assets/site.ja.js"></script>
+</body>
+</html>

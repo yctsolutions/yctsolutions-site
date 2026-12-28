@@ -1,0 +1,104 @@
+'ko-KR'	'en-US'	'ja-JP'
+'/company/#quote'	'/en/company/#quote'	'/ja/company/#quote'
+· 60초	· 60 s	· 60秒
+· 반복 기동 (Heavy Duty)	· frequent starts (Heavy Duty)	· 頻繁な始動 (Heavy Duty)
+kW 급	kW class	kW級
+모터 출력을 입력해 주세요.	Please enter the motor power.	モータ出力を入力してください。
+6,000 kW 초과 구간입니다. 드라이브 병렬 구성 또는 중압 드라이브로 별도 검토가 필요합니다.	Above 6,000 kW. This needs a separate review with parallel drives or a medium-voltage drive.	6,000 kWを超えています。ドライブの並列構成または中圧ドライブでの個別検討が必要です。
+펌프·팬 부하는 소비 전력이 속도의 세제곱에 비례합니다. 속도를 20% 낮추면 전력은 약 49% 줄어듭니다.	Pump and fan power varies with the cube of speed. Reducing speed by 20% cuts power by about 49%.	ポンプ・ファン負荷の消費電力は速度の3乗に比例します。速度を20%下げると電力は約49%減ります。
+크레인·윈치는 하강 시 회생 에너지가 발생합니다. 제동 초퍼와 제동저항, 또는 AFE 회생 구성을 검토하세요.	Cranes and winches regenerate energy when lowering. Consider a brake chopper with a braking resistor, or a regenerative AFE.	クレーン・ウインチは巻下げ時に回生エネルギーが発生します。制動チョッパと制動抵抗、またはAFEによる回生構成をご検討ください。
+정토크 부하는 기동 토크 확보가 핵심입니다. 벡터 제어(VVC+/Flux) 모드를 권장합니다.	Starting torque is key for constant-torque loads. Vector control (VVC+/Flux) is recommended.	定トルク負荷では始動トルクの確保が重要です。ベクトル制御(VVC+/Flux)モードを推奨します。
+모터 케이블이 '	The motor cable is '	モータケーブルが'
+ m입니다. 모터 절연 보호를 위해 dU/dt 필터 또는 사인파 필터를 검토하세요.	 m long. Consider a dU/dt or sine-wave filter to protect the motor insulation.	 mです。モータ絶縁の保護のため、dU/dtフィルタまたは正弦波フィルタをご検討ください。
+주위 온도 50 °C 초과는 표준 디레이팅 범위를 벗어납니다. 판넬 냉각(쿨러·수냉) 설계가 필요합니다.	Above 50 °C ambient is outside the standard derating range. Panel cooling (air conditioner or liquid cooling) must be designed in.	周囲温度50 °C超は標準ディレーティング範囲外です。盤の冷却(クーラー・水冷)設計が必要です。
+고도 3,000 m 초과 시 절연 협조와 PELV 조건을 별도로 확인해야 합니다.	Above 3,000 m, insulation coordination and PELV conditions must be checked separately.	標高3,000 mを超える場合は、絶縁協調とPELV条件を個別に確認する必要があります。
+대용량 드라이브는 고조파 대책(12펄스, AFE, 액티브 필터)을 함께 검토하는 것이 좋습니다.	For high-power drives, harmonic mitigation (12-pulse, AFE, active filter) should be reviewed as well.	大容量ドライブでは、高調波対策(12パルス、AFE、アクティブフィルタ)も併せてご検討ください。
+이 용량에서는 690 V 계통이 전류와 케이블 굵기 측면에서 유리할 수 있습니다.	At this power, a 690 V supply may be better in terms of current and cable size.	この容量では、電流とケーブルサイズの面で690 V系統が有利な場合があります。
+단독 설치형은 IP54/IP55 외함 모델로 선정하고, 판넬 없이 벽부착합니다.	For stand-alone installation, an IP54/IP55 enclosure model is selected and wall-mounted without a panel.	単独設置の場合はIP54/IP55筐体モデルを選定し、盤なしで壁に取り付けます。
+선박·해양 환경은 선급(KR·DNV·ABS 등) 승인 모델과 진동·습도 사양을 확인해야 합니다.	For marine and offshore use, check for class-approved models (KR, DNV, ABS, etc.) and the vibration and humidity specifications.	船舶・海洋環境では、船級(KR・DNV・ABSなど)承認モデルと振動・湿度仕様の確認が必要です。
+'정격 전류 '	'Rated current '	'定格電流 '
+ A 이상, '	 A or higher, '	 A以上、'
+ V 드라이브'	 V drive'	 Vドライブ'
+병렬 또는 중압 구성 검토 대상	Parallel or medium-voltage solution to be reviewed	並列または中圧構成の検討対象
+ (입력값)	 (entered)	 (入力値)
+ (추정)	 (estimated)	 (推定)
+ (온도 '	 (temperature '	 (温度 '
+', 고도 '+(dA	', altitude '+(dA	'、標高 '+(dA
+'없음'	'none'	'なし'
+가변토크 (펌프·팬)	Variable torque (pumps, fans)	可変トルク(ポンプ・ファン)
+정토크 (컨베이어·압출기)	Constant torque (conveyors, extruders)	定トルク(コンベヤ・押出機)
+중부하 (크레인·윈치)	Heavy duty (cranes, winches)	重負荷(クレーン・ウインチ)
+[드라이브 사양 검토 요청]	[Drive specification review request]	[ドライブ仕様検討の依頼]
+- 모터: 	- Motor: 	- モータ: 
+- 부하: 	- Load: 	- 負荷: 
+- 설치 환경: 	- Site: 	- 設置環境: 
+ °C, 고도 '	 °C, altitude '	 °C、標高 '
+ m, 케이블 '	 m, cable '	 m、ケーブル '
+- 계산기 1차 추정: 	- Calculator estimate: 	- 計算ツールの一次推定: 
+'6,000 kW 초과'	'over 6,000 kW'	'6,000 kW超'
+복사했습니다	Copied	コピーしました
+복사 실패	Copy failed	コピー失敗
+사양 복사	Copy specification	仕様をコピー
+드라이브 선정	Drive selection	ドライブ選定
+[견적 문의]	[Quote request]	[見積依頼]
+ kW 열손실	 kW heat	 kW 熱損失
+'대기'	'Standby'	'待機'
+ 회생 (감속)	 regen. (braking)	 回生(減速)
+' 구동'	' driving'	' 駆動'
+ 회생 (하강)	 regen. (lowering)	 回生(巻下げ)
+ 구동 (권상)	 driving (hoisting)	 駆動(巻上げ)
+'정지'	'Stopped'	'停止'
+<b>공급 부족 '	<b>Supply short by '	<b>供給不足 '
+ kW</b> — 계통 한도와 배터리 출력을 모두 넘었습니다. 드라이브 파워 리밋이 동작해 부하를 제한합니다.	 kW.</b> Demand exceeds both the grid limit and the battery output. The drive power limit kicks in and restricts the load.	 kW</b> — 系統上限と蓄電池出力の両方を超えました。ドライブのパワーリミットが動作し、負荷を制限します。
+<b>회생 에너지 '	<b>'	<b>回生エネルギー '
+ kW가 제동저항에서 열로 버려지고 있습니다.</b> AFE 계통 회생이나 배터리를 켜면 이 에너지를 살릴 수 있습니다.	 kW of regenerated power is being lost as heat in the braking resistor.</b> Turn on AFE regeneration or the battery to put this energy to use.	 kWが制動抵抗で熱として捨てられています。</b> AFEの系統回生または蓄電池をオンにすると、このエネルギーを活用できます。
+<b>공유 DC 버스의 장점:</b> 	<b>The benefit of a shared DC bus:</b> 	<b>共有DCバスの利点:</b> 
+'의 회생 전력 '	' regenerates '	'の回生電力 '
+ kW가 계통을 거치지 않고 DC 버스를 통해 '	 kW, which goes straight over the DC bus, without passing through the grid, to '	 kWが、系統を経由せずDCバスを通じて'
+'으로 바로 공급됩니다.'	'.'	'に直接供給されます。'
+<b>피크 쉐이빙:</b> 계통 한도를 넘는 '	<b>Peak shaving:</b> the battery covers the '	<b>ピークシェービング:</b> 系統上限を超える '
+ kW를 배터리가 DC/DC 컨버터를 통해 보조합니다.	 kW above the grid limit through the DC/DC converter.	 kWを、蓄電池がDC/DCコンバータを通じて補います。
+<b>여유 전력 충전:</b> 계통 한도 안의 남는 용량으로 배터리를 충전합니다.	<b>Charging with spare power:</b> the battery charges from the unused capacity within the grid limit.	<b>余剰電力で充電:</b> 系統上限内の余裕分で蓄電池を充電します。
+<b>회생 충전:</b> 모터에서 돌아온 에너지를 배터리에 저장합니다.	<b>Regenerative charging:</b> energy returned by the motors is stored in the battery.	<b>回生充電:</b> モータから戻ったエネルギーを蓄電池に蓄えます。
+<b>계통 회생:</b> AFE가 남는 에너지를 계통으로 되돌려 보냅니다. 다이오드 정류기로는 불가능한 동작입니다.	<b>Regeneration to grid:</b> the AFE sends surplus energy back to the grid, which a diode rectifier cannot do.	<b>系統回生:</b> AFEが余ったエネルギーを系統へ戻します。ダイオード整流器ではできない動作です。
+모든 부하가 정지 상태입니다. 슬라이더나 프리셋으로 운전 조건을 바꿔 보세요.	All loads are stopped. Change the operating conditions with the sliders or presets.	すべての負荷が停止しています。スライダーやプリセットで運転条件を変えてみてください。
+모든 부하 전력을 AFE가 계통에서 공급합니다.	The AFE supplies all load power from the grid.	すべての負荷電力をAFEが系統から供給しています。
+기본기	The basics	基本
+정격 V/f 선(파란 점선)을 따라 주파수와 전압을 함께 올려 보세요.	Raise frequency and voltage together along the rated V/f line (blue dotted line).	定格V/f線(青い点線)に沿って、周波数と電圧を一緒に上げてください。
+고부하 운전	High load	高負荷運転
+부하가 무겁습니다. 자속이 부족하면 슬립이 커지고 전류가 치솟습니다.	The load is heavy. Too little flux means more slip and soaring current.	負荷が重い状態です。磁束が不足すると滑りが大きくなり、電流が急増します。
+저속 고토크	High torque at low speed	低速・高トルク
+저속에서는 고정자 저항에서 생기는 전압 강하를 보상해야 합니다. 토크 부스트가 필요합니다.	At low speed, the voltage drop across the stator resistance must be compensated. You need torque boost.	低速では固定子抵抗による電圧降下の補償が必要です。トルクブーストをかけてください。
+정격 근처	Near rated speed	定格付近
+정격 속도 부근입니다. 과여자(V/f 과다)는 철심 포화로 무부하 전류를 키웁니다.	Close to rated speed. Overexcitation (V/f too high) saturates the core and raises no-load current.	定格速度付近です。過励磁(V/f過大)は鉄心の飽和により無負荷電流を増やします。
+약계자 영역	Field weakening	弱め界磁領域
+정격 이상 속도입니다. 전압은 400 V가 한계이므로 자속을 줄여서 속도를 올려야 합니다.	Above rated speed. Voltage tops out at 400 V, so flux has to be reduced to go faster.	定格を超える速度です。電圧は400 Vが上限のため、磁束を減らして速度を上げる必要があります。
+'목표 <b>'	'Hold <b>'	'目標 <b>'
+ rpm에서 전류 1.2 pu 이하로 <b>2초</b> 유지하면 클리어입니다.	 rpm for <b>2 seconds</b> with current at or below 1.2 pu to clear the round.	 rpm で、電流1.2 pu以下を<b>2秒間</b>保てばクリアです。
+다시 도전	Play again	もう一度挑戦
+게임 시작	Start game	ゲーム開始
+스톨 → 과전류 트립!	Stall → overcurrent trip!	ストール → 過電流トリップ!
+과전류 트립 (OC)!	Overcurrent trip (OC)!	過電流トリップ(OC)!
+자속이 부족해 부하 토크를 이기지 못했습니다. 전압(V)을 더 주세요.	Not enough flux to overcome the load torque. Give it more voltage (V).	磁束不足で負荷トルクに負けました。電圧(V)を上げてください。
+V/f 비율이 맞지 않아 전류가 한계를 넘었습니다.	The V/f ratio was off and the current exceeded the limit.	V/f比が合わず、電流が限界を超えました。
+ −150점. [재기동]을 눌러 다시 시도하세요.	 −150 pts. Press [Restart] to try again.	 −150点。[再始動]を押してもう一度お試しください。
+<b>클리어!</b> 	<b>Cleared!</b> 	<b>クリア!</b> 
+'초 · +'	' s · +'	'秒 · +'
++'점'+(bonus	+' pts'+(bonus	+'点'+(bonus
+ · 자속 보너스 +	 · flux bonus +	 · 磁束ボーナス +
+ — 다음 라운드로 넘어갑니다.	 — on to the next round.	 — 次のラウンドへ進みます。
+<b>최종 '	<b>Final score: '	<b>最終 '
+'점</b>'	' pts</b>'	'点</b>'
+ — 최고 기록 경신!	 — new best!	 — 最高記録更新!
+ (최고 '	 (best: '	 (最高 '
+'점)'	' pts)'	'点)'
+ 실제 드라이브는 이 V/f 곡선과 슬립 보상을 자동으로 계산합니다. 벡터 제어라면 더 정밀하게요.	 A real drive calculates this V/f curve and slip compensation automatically, and even more precisely with vector control.	 実際のドライブは、このV/f曲線と滑り補償を自動で計算します。ベクトル制御ならさらに精密です。
+재기동 준비 완료. 이번엔 V/f 비율에 주의하세요.	Ready to restart. Watch the V/f ratio this time.	再始動の準備ができました。今度はV/f比に注意してください。
+음악 켜기	Music on	音楽を再生
+음악 끄기	Music off	音楽を停止
+' 크게 보기'	' (enlarge)'	' を拡大表示'
+성함과 문의 내용을 입력해 주세요.	Please enter your name and message.	お名前とお問い合わせ内容を入力してください。
+'성함: '	'Name: '	'お名前: '
+\n회사명: 	\nCompany: 	\n会社名: 
+\n연락처: 	\nPhone: 	\n電話番号: 
+\n문의 분야: 	\nTopic: 	\nお問い合わせ分野: 
