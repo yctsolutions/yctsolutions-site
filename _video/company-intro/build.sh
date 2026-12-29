@@ -14,6 +14,7 @@ if [ ! -f build/cap/counts.js ]; then
   node capture-tools.js http://localhost:8123 build/cap build/fonts/PretendardVariable.woff2; kill $SRV
   echo "const NDC=$(ls build/cap/dc | wc -l),NCALC=$(ls build/cap/calc | wc -l);" > build/cap/counts.js
 fi
+[ -d build/cap/v1 ] || ./ai-frames.sh   # needs the three AI clips in build/ai/
 python3 audio.py "$V" "build/mix-$V.wav"
 rm -rf build/frames; node render.js build/frames
 ffmpeg -v error -y -framerate 30 -i build/frames/f%05d.jpg -i "build/mix-$V.wav" \

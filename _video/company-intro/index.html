@@ -44,6 +44,7 @@ em{font-style:normal;color:var(--blue)}
 .tag span{display:inline-block;border:3px dashed #8fa3c2;padding:26px 44px}
 .cap{position:absolute;left:110px;bottom:84px;color:#fff;font-size:68px;font-weight:800;letter-spacing:-.045em}
 .shade{position:absolute;inset:55% 0 0 0;background:linear-gradient(transparent,rgba(8,14,26,.72))}
+.ai{position:absolute;right:110px;bottom:96px;color:rgba(255,255,255,.86);font-size:28px;font-weight:500}
 .cl{position:absolute;left:0;top:0;width:560px;height:1080px;padding:330px 0 0 110px}
 .simf{position:absolute;left:560px;top:0;width:1360px;height:1080px;border-left:2px solid var(--line)}
 </style>
@@ -85,13 +86,13 @@ em{font-style:normal;color:var(--blue)}
   <div class="step" style="left:1400px"><b>시운전 SAT</b><p>설치 후 튜닝,<br>운전 교육과 기술 지원</p></div>
 </section>
 
-<section class="s" id="v1"><div class="ph slot" style="inset:0"><img src="build/bench-inside.jpg" style="width:2250px;left:-160px;top:0"><div class="tag"><span>AI 영상 자리: 판넬 제조</span></div><div class="shade"></div></div>
+<section class="s" id="v1"><div class="ph" style="inset:0;background:#1b2940"><img id="fv1" style="width:1920px;height:1080px;left:0;top:0;object-fit:cover"><div class="shade"></div></div><div class="ai">AI로 제작한 영상입니다</div>
   <div class="cap"><span class="m"><span data-d=".25">직접 조립하고 배선합니다</span></span></div></section>
 
-<section class="s" id="v2"><div class="ph slot" style="inset:0"><img src="build/ksoe-front.jpg" style="width:1920px;left:0;top:-560px"><div class="tag"><span>AI 영상 자리: DC/DC 판넬 동작 현장</span></div><div class="shade"></div></div>
+<section class="s" id="v2"><div class="ph" style="inset:0;background:#1b2940"><img id="fv2" style="width:1920px;height:1080px;left:0;top:0;object-fit:cover"><div class="shade"></div></div><div class="ai">AI로 제작한 영상입니다</div>
   <div class="cap"><span class="m"><span data-d=".25">배터리와 DC 버스를 잇는 DC/DC 판넬</span></span></div></section>
 
-<section class="s" id="v3"><div class="ph slot" style="inset:0"><img src="build/hybrid-a.jpg" style="width:1920px;left:0;top:-720px"><div class="tag"><span>AI 영상 자리: 인버터 시운전</span></div><div class="shade"></div></div>
+<section class="s" id="v3"><div class="ph" style="inset:0;background:#1b2940"><img id="fv3" style="width:1920px;height:1080px;left:0;top:0;object-fit:cover"><div class="shade"></div></div><div class="ai">AI로 제작한 영상입니다</div>
   <div class="cap"><span class="m"><span data-d=".25">현장에서 튜닝하고 시운전합니다</span></span></div></section>
 
 <section class="s" id="w1"><div class="cl"><h2><span class="m"><span data-d=".15">Common DC</span></span><span class="m"><span data-d=".25">시뮬레이터</span></span></h2><p class="sub u" data-d=".5" style="margin-top:30px">홈페이지에서<br>직접 돌려 볼 수<br>있습니다</p></div><img class="simf" id="fdc"></section>
@@ -132,7 +133,7 @@ em{font-style:normal;color:var(--blue)}
 </section>
 
 <section class="s" id="s7">
-  <div class="ph slot" style="left:1060px;top:0;width:860px;height:1080px"><div class="tag"><span>회사 전경 사진 자리</span></div></div>
+  <!-- replace with the building exterior photo when supplied --><div class="ph" style="left:1060px;top:0;width:860px;height:1080px"><img id="ext" src="build/bench-front.jpg" style="height:1100px;left:-1330px;top:-10px"></div>
   <img class="abs u" data-d=".25" src="../../images/logo-white.png" style="width:560px;left:110px;top:250px">
   <h2 class="abs" style="left:110px;top:520px;font-size:62px"><span class="m"><span data-d=".6">인버터에서 시스템까지,</span></span><span class="m"><span data-d=".72">하나의 설계로.</span></span></h2>
   <div class="abs" id="cl" style="left:110px;top:726px;width:840px;height:2px;background:#3a4c69;transform-origin:0 50%"></div>
@@ -176,7 +177,8 @@ window.seek=async t=>{
   $('pl').style.transform=`scaleX(${c((t-st[0])/(st[3]-st[0]))*1304/1700})`;
   document.querySelectorAll('.step').forEach((e,i)=>{const k=p(t,st[i],.6);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*30}px)`});
   document.querySelectorAll('.dot').forEach((e,i)=>e.style.transform=`scale(${p(t,st[i]-.05,.4)})`);
-  ['v1','v2','v3'].forEach(i=>zoom($(i).querySelector('img'),t,A[i]-.2,5.2,1,1.06));
+  const nx={v1:A.v2,v2:A.v3,v3:A.w1};
+  for(const i of ['v1','v2','v3'])if(t>A[i]-.2&&t<nx[i]+W)await seq('f'+i,i,NAI[i],t,A[i]);
   if(t>A.w1-.2&&t<A.w2+W)await seq('fdc','dc',NDC,t,A.w1); if(t>A.w2-.2&&t<A.s4+W)await seq('fcalc','calc',NCALC,t,A.w2);
   // closed-door photo swings open onto the open-door photo
   const o=A.s4+.55, sw=p(t,o,1.1,io);
@@ -187,7 +189,7 @@ window.seek=async t=>{
   $('dl').style.opacity=$('dr').style.opacity=f; $('dl').style.filter=$('dr').style.filter=`brightness(${1-.35*sw})`;
   zoom('b2',t,A.s4b-.2,2.4,1,1.03);
   zoom('c1',t,A.s4c-.2,2.4,1,1.04);zoom('c2',t,A.s4c-.2,2.4,1.04,1);zoom('d1',t,A.s4d-.2,2.4,1,1.03);
-  $('cl').style.transform=`scaleX(${p(t,A.s7+.9,1)})`;$('blk').style.opacity=p(t,DUR-.8,.7,x=>c(x));
+  zoom('ext',t,A.s7-.2,7,1,1.05);$('cl').style.transform=`scaleX(${p(t,A.s7+.9,1)})`;$('blk').style.opacity=p(t,DUR-.8,.7,x=>c(x));
 };
 </script>
 <script src="build/cap/counts.js"></script>
