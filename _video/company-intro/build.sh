@@ -7,7 +7,7 @@ if [ ! -f build/fonts/PretendardVariable.woff2 ]; then
   (cd build && npm pack pretendard --silent && tar xzf pretendard-*.tgz && rm pretendard-*.tgz)
   cp build/package/dist/web/static/woff2/Pretendard-{Medium,Bold,ExtraBold}.woff2 build/package/dist/web/variable/woff2/PretendardVariable.woff2 build/fonts/; rm -rf build/package
 fi
-[ -f build/ksoe-inside.jpg ] || python3 prep.py build
+[ -f build/dcdc-inside.jpg ] || python3 prep.py build
 [ -f "build/nar/${V}_3.wav" ] || python3 narrate.py build/nar "$V"
 if [ ! -f build/cap/counts.js ]; then
   python3 -m http.server 8123 -d ../.. >/dev/null 2>&1 & SRV=$!; sleep 1

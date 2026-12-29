@@ -1,4 +1,4 @@
-"""Upscale site photos for 1080p and align the KSOE open-door photo to the closed-door one."""
+"""Upscale site photos for 1080p and align the open-door photo to the closed-door one."""
 import sys, numpy as np
 from pathlib import Path
 from PIL import Image, ImageFilter
@@ -16,8 +16,8 @@ save(up("work-bench-inside", 2100), "bench-inside")
 save(up("work-adc-console", 2100), "adc-console")
 save(up("work-hybrid-a", 760), "hybrid-a")
 save(up("work-hybrid-b", 760), "hybrid-b")
-front, inside = up("work-ksoe-dcdc-front", 1080), up("work-ksoe-dcdc-inside", 1080)
-save(front, "ksoe-front")
+front, inside = up("work-dcdc-front", 1080), up("work-dcdc-inside", 1080)
+save(front, "dcdc-front")
 # similarity transform (scale + shift + rotation) from matching cabinet corners/casters, in 720px-wide units
 A = np.array([[88,333],[653,335],[125,1093],[593,1100]], float) * 1.5   # open
 B = np.array([[50,268],[660,250],[133,1075],[628,1060]], float) * 1.5   # closed
@@ -26,4 +26,4 @@ for (X, Y), (x, yy) in zip(B, A):
     M += [[X, -Y, 1, 0], [Y, X, 0, 1]]; y += [x, yy]
 a, b, c, d = np.linalg.lstsq(np.array(M), np.array(y), rcond=None)[0]
 print("open-door scale", 1 / np.hypot(a, b))
-save(inside.transform(front.size, Image.AFFINE, (a, -b, c, b, a, d), Image.BICUBIC), "ksoe-inside")
+save(inside.transform(front.size, Image.AFFINE, (a, -b, c, b, a, d), Image.BICUBIC), "dcdc-inside")
