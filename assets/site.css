@@ -129,6 +129,8 @@ h2{font-size:clamp(30px,3.5vw,48px);line-height:1.28;font-weight:800;letter-spac
 
 /* video */
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vids .main{grid-column:1/-1;margin-bottom:20px}
+.vids .main h3{font-size:24px}
 .vids .v{aspect-ratio:16/9;background:var(--navy);border:1px solid var(--line);overflow:hidden}
 .vids h3{font-size:20px;font-weight:800;letter-spacing:-.035em;margin-top:16px;word-break:keep-all}
 .vids .ai{font-size:14.5px;color:var(--ink-3);margin-top:2px}
